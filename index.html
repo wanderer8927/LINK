@@ -1,0 +1,104 @@
+<!doctype html>
+<!-- LINK v1.2 -->
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>LINK · 실시간 채팅</title>
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIxODAiIGhlaWdodD0iMTgwIiB2aWV3Qm94PSIwIDAgMTgwIDE4MCI+CjxkZWZzPjxsaW5lYXJHcmFkaWVudCBpZD0iZyIgeDE9IjAiIHkxPSIwIiB4Mj0iMSIgeTI9IjEiPjxzdG9wIG9mZnNldD0iMCIgc3RvcC1jb2xvcj0iIzViNWVmNCIvPjxzdG9wIG9mZnNldD0iMSIgc3RvcC1jb2xvcj0iIzhiNWNmNiIvPjwvbGluZWFyR3JhZGllbnQ+PC9kZWZzPgo8cmVjdCB3aWR0aD0iMTgwIiBoZWlnaHQ9IjE4MCIgcng9IjQyIiBmaWxsPSJ1cmwoI2cpIi8+CjxnIHRyYW5zZm9ybT0idHJhbnNsYXRlKDM2LjUgMzYuNSkgc2NhbGUoNC40NTgzKSIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjZmZmIiBzdHJva2Utd2lkdGg9IjIuMSIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIj4KPHBhdGggZD0iTTguOCAxNC44IDcuMSAxNi41YTMuMiAzLjIgMCAwIDEtNC41LTQuNWw0LTRhMy4yIDMuMiAwIDAgMSA0LjUgMCIvPgo8cGF0aCBkPSJtMTUuMiA5LjIgMS43LTEuN2EzLjIgMy4yIDAgMCAxIDQuNSA0LjVsLTQgNGEzLjIgMy4yIDAgMCAxLTQuNSAwIi8+CjxwYXRoIGQ9Im04LjggMTUuMiA2LjQtNi40Ii8+CjwvZz48L3N2Zz4=">
+<link rel="apple-touch-icon" sizes="180x180" href="data:image/png;base64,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">
+<meta name="theme-color" content="#5268e8">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="LINK">
+<link rel="stylesheet" href="styles.css?v=2">
+</head><body>
+<script>
+/* 브라우저의 웹페이지 전체 스크롤 자동 복원을 끄고, 새로고침 시 페이지는 맨 위에 둡니다. */
+try { if ("scrollRestoration" in history) history.scrollRestoration = "manual"; } catch (_) {}
+window.__linkUserMovedPage=false;["wheel","touchmove","keydown"].forEach(t=>window.addEventListener(t,()=>{window.__linkUserMovedPage=true},{passive:true,capture:true}));document.addEventListener("mousedown",e=>{if(e.target===document.documentElement)window.__linkUserMovedPage=true},{passive:true,capture:true});
+/* 첫 화면을 그리기 전에 저장된 테마를 적용해 새로고침 시 밝은 화면이 잠깐 보이는 현상을 방지 */
+try {
+  if (localStorage.getItem("link-theme") === "dark") {
+    document.body.classList.add("dark");
+    document.documentElement.style.colorScheme = "dark";
+    document.documentElement.style.backgroundColor = "#0e1220";
+  }
+} catch (_) {}
+</script>
+<div class="wrap">
+<header class="panel"><div class="brandline" id="brandline"><div class="logo-mark" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="M8.8 14.8 7.1 16.5a3.2 3.2 0 0 1-4.5-4.5l4-4a3.2 3.2 0 0 1 4.5 0" stroke="white" stroke-width="2.1" stroke-linecap="round"/><path d="m15.2 9.2 1.7-1.7a3.2 3.2 0 0 1 4.5 4.5l-4 4a3.2 3.2 0 0 1-4.5 0" stroke="white" stroke-width="2.1" stroke-linecap="round"/><path d="m8.8 15.2 6.4-6.4" stroke="white" stroke-width="2.1" stroke-linecap="round"/></svg></div><div><div class="brandname">LINK</div></div><button type="button" id="themeToggle" class="secondary theme-toggle-top" aria-label="다크 모드 전환" title="다크 모드 전환"> <svg class="theme-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.2 15.1A8.6 8.6 0 0 1 8.9 3.8a8.8 8.8 0 1 0 11.3 11.3Z" fill="currentColor"/></svg></button></div>
+<div class="row"><input id="nickname" maxlength="24" placeholder="닉네임"><input id="roomName" maxlength="48" placeholder="방 이름" autocomplete="off"></div>
+<div class="row password-row" style="margin-top:8px"><input id="roomPassword" maxlength="128" type="password" placeholder="방 비밀번호" autocomplete="current-password"><button id="joinRoom" disabled>입장</button></div>
+<div class="row" style="margin-top:8px"><input id="roomPasswordConfirm" class="hidden" maxlength="128" type="password" placeholder="비밀번호 확인" autocomplete="new-password"><button id="createRoom" class="secondary hidden">방 만들기</button></div>
+<div class="info-lines" aria-label="채팅 사용 안내">
+ <div>최근 10,000개 · Enter 전송 · Shift+Enter 줄바꿈 · 메시지 최대 5,000자</div>
+ <div>파일·사진 첨부는 한 번에 최대 5개 · 전송 버튼 길게 눌러 첨부 · 한 메시지 안의 300자 반복 차단 · 메시지 길게 눌러 답장/수정/삭제 · 글씨 길게 눌러 선택</div>
+</div>
+<div id="status" role="status" aria-live="polite">Firebase 연결 중…</div><div class="room-label" id="currentRoom" data-joined="0"><span id="currentRoomName">입장한 방 없음</span></div>
+<script>
+(function(){
+  const statusEl = document.getElementById("status");
+  if (location.protocol === "file:") {
+    statusEl.textContent = "현재 HTML을 파일 미리보기/로컬 파일로 열었어요. Firebase 모듈은 이 방식에서 차단될 수 있습니다. GitHub Pages에 올려 https:// 주소로 접속해 주세요.";
+    statusEl.style.color = "#a15c18";
+  }
+})();
+</script>
+</header>
+<section class="panel admin hidden" id="adminLoginPanel">
+<h2>관리자 모드</h2>
+<div class="row"><input id="adminPassword" type="password" autocomplete="current-password" placeholder="관리자 비밀번호" aria-label="관리자 비밀번호"></div>
+<div class="admin-tools"><button id="adminLogin" class="secondary">관리자 로그인</button><button id="cancelAdminMode" class="secondary" type="button">관리자 모드 취소</button><span class="small" id="adminStatus">관리자 계정으로 로그인하세요.</span></div>
+</section>
+<section class="panel admin hidden" id="adminPanel">
+<div class="admin-heading"><h2>관리자 대시보드</h2><div class="admin-heading-actions"><select id="adminRoomSelect" aria-label="관리할 채팅방 선택"><option value="">관리할 방 선택</option></select><button id="refreshRooms" class="secondary" type="button">방 목록 새로고침</button><button type="button" id="toggleAdminPanel" class="admin-logout" aria-expanded="true">관리자 메뉴 접기</button></div></div>
+<p class="admin-intro">LINK 서비스와 채팅방을 관리합니다. 필요한 작업을 항목별로 선택하세요.</p>
+<div class="admin-section">
+  <h3>서비스 설정</h3>
+  <div class="admin-tools"><button id="toggleRoomBlock" class="secondary">방 생성 차단/해제</button><button id="changeAdminPassword" class="secondary">관리자 비밀번호 변경</button><button id="toggleAdminSecurity" class="secondary" type="button">보안 강화 켜기</button><button id="adminLogout" type="button" class="admin-logout">로그아웃</button></div>
+  <div id="adminPasswordPanel" class="admin-section hidden" style="margin-top:0;background:transparent;border-style:dashed">
+    <h3>관리자 비밀번호</h3>
+    <input id="adminNewPassword" type="password" autocomplete="new-password" placeholder="새 비밀번호 (6자 이상)">
+    <input id="adminConfirmPassword" type="password" autocomplete="new-password" placeholder="새 비밀번호 확인">
+    <div class="admin-tools"><button id="saveAdminPassword" class="secondary">비밀번호 변경</button><button id="cancelAdminPassword" class="secondary">취소</button></div>
+  </div>
+</div>
+<div class="admin-section">
+  <h3>채팅방 관리</h3>
+  <div class="admin-grid hidden" id="adminRoomRenamePanel"><input id="adminNewRoomName" maxlength="48" placeholder="새 방 이름" autocomplete="off" aria-label="변경할 방 이름"></div>
+  <div class="admin-tools"><button id="renameAdminRoom" class="secondary" type="button" aria-expanded="false">방 이름 변경</button><button id="cancelAdminRoomRename" class="secondary hidden" type="button">취소</button><button id="adminEnterRoom" class="secondary">비밀번호 없이 입장</button><button id="toggleRoomPrivate" class="secondary">비공개로 전환</button><button id="toggleAdminRoomPasswordReset" class="secondary" type="button" aria-expanded="false">비밀번호 재설정</button></div>
+  <p class="small">기존 방 비밀번호는 보안상 조회할 수 없습니다. 비밀번호는 해시 형태로 저장되어 원문 복원이 불가능합니다.</p>
+  <div id="adminRoomPasswordResetPanel" class="admin-tools hidden"><input id="adminResetRoomPassword" type="password" maxlength="128" autocomplete="new-password" placeholder="새 방 비밀번호 (6자 이상)"><input id="adminResetRoomPasswordConfirm" type="password" maxlength="128" autocomplete="new-password" placeholder="새 방 비밀번호 확인"><button id="resetAdminRoomPassword" class="secondary" type="button">재설정 적용</button><button id="cancelAdminRoomPasswordReset" class="secondary" type="button">취소</button></div>
+  <div class="admin-tools"><button id="deleteAdminRoom" class="danger">방 삭제</button></div>
+</div>
+<div class="admin-section">
+  <h3>메시지 관리</h3>
+  <div class="admin-tools"><button id="loadAdminMessages" class="secondary">메시지 100개 불러오기</button><button id="olderAdminMessages" class="secondary" disabled>이전 100개</button></div><div class="admin-tools"><button id="selectAllAdminMessages" class="secondary">모두 선택</button><button id="deleteSelectedAdminMessages" class="danger hidden">선택한 메시지 삭제 (0)</button><button id="cancelAdminMessageSelection" class="secondary hidden">선택 취소</button></div>
+  <div class="admin-list" id="adminMessages"></div>
+</div>
+<div class="admin-section" id="adminTrashSection">
+  <h3>삭제된 메시지 보관함</h3>
+  <p class="small">앱 전체의 삭제된 메시지를 분류별로 확인합니다. 삭제 후 30일 이내에는 복구할 수 있으며, 영구 삭제는 되돌릴 수 없습니다.</p>
+  <div class="admin-tools" id="trashCategoryTabs"><button type="button" id="trashUserTab" class="secondary" aria-pressed="false">삭제된 메시지</button><button type="button" id="trashAdminTab" class="secondary" aria-pressed="false">관리자에 의해 삭제된 메시지</button></div>
+  <div id="trashCategoryContent" class="hidden">
+   <div class="admin-tools"><button id="loadTrash" class="secondary">목록 새로고침</button><button id="selectAllTrash" class="secondary" disabled>모두 선택</button><button id="restoreSelectedTrash" class="secondary hidden">선택한 메시지 복구 (0)</button><button id="permanentlyDeleteTrash" class="danger hidden">선택한 메시지 영구 삭제 (0)</button><button id="cancelTrashSelection" class="secondary hidden">선택 취소</button></div>
+   <div class="admin-tools"><button id="purgeExpiredTrash" class="danger">30일 지난 삭제 메시지 정리</button></div>
+   <div class="admin-list" id="trashMessages"></div>
+  </div>
+</div>
+<div class="admin-section">
+  <h3>참여자 관리</h3>
+  <div class="admin-tools participant-tools"><button id="loadAdminUsers" class="secondary" aria-expanded="false">참여자 UID 조회</button><button id="refreshAdminUsers" class="secondary" type="button" title="참여자 목록 새로고침" aria-label="참여자 목록 새로고침">↻ 새로고침</button></div>
+  <div class="admin-list hidden" id="adminUsers"></div>
+</div>
+</section>
+<main id="chat" class="panel" aria-live="polite"></main>
+<div class="panel attachbar hidden attachment-pending" id="pendingFileBar"><span class="pending-file" id="fileInfo"></span><button type="button" id="clearFile" class="filebtn">첨부 취소</button></div><form class="panel send" id="form"><div id="replyPreview" class="reply-preview hidden"><div class="reply-preview-text"></div><button type="button" id="cancelReply" class="secondary" aria-label="답장 취소">취소</button></div><div class="composer-row"><button type="button" class="attach-btn" id="attachBtn" title="파일 첨부" aria-label="파일 첨부"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21.4 11.1l-8.6 8.6a5.5 5.5 0 0 1-7.8-7.8l8.6-8.6a3.7 3.7 0 0 1 5.2 5.2l-8.6 8.6a1.8 1.8 0 0 1-2.6-2.6l7.9-7.9"/></svg></button><input type="file" id="galleryInput" class="attach-input" tabindex="-1" hidden multiple accept="image/*,video/*" disabled><input type="file" id="fileInput" class="attach-input" tabindex="-1" hidden multiple accept="audio/*,.pdf,.txt,.csv,.json,application/json,.doc,.docx,.xls,.xlsx,.ppt,.pptx,.zip,.html,.hwp,.hwpx" disabled><textarea id="message" maxlength="5000" rows="1" placeholder="메시지 입력…" disabled></textarea><div class="send-actions"><button id="send" type="submit" title="전송" aria-label="전송" disabled>전송</button></div></div></form>
+</div>
+<script>
+window.linkFirebaseWatchdog=setTimeout(()=>{const s=document.getElementById("status");if(s&&s.textContent.includes("Firebase 연결 중")){s.textContent="Firebase SDK가 시작되지 않았어요. 인터넷 연결과 HTML 파일을 Safari/Chrome에서 직접 열었는지 확인해 주세요. 파일 미리보기에서는 모듈이 차단될 수 있습니다."}},12000);
+window.addEventListener("error",e=>{const s=document.getElementById("status");if(s&&s.textContent.includes("Firebase 연결 중"))s.textContent="Firebase 스크립트 오류: "+(e.message||"SDK 파일을 불러오지 못했습니다.")});
+window.addEventListener("unhandledrejection",e=>{const s=document.getElementById("status");if(s&&s.textContent.includes("Firebase 연결 중"))s.textContent="Firebase 연결 오류: "+(e.reason?.message||String(e.reason||"알 수 없는 오류"))});
+</script>
+<script type="module" src="app.js?v=4"></script>
+<script src="ui.js?v=2"></script>
+</body></html>
