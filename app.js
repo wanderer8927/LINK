@@ -187,6 +187,33 @@ $("roomName").addEventListener("keydown", (e) => {
 async function roomKeyFromName(name) {
   return "r" + (await digest(normalizeRoomName(name))).slice(0, 40);
 }
+// ----- 방 이름 별칭 -----
+// 방 ID(rooms/키)는 처음 만들 때의 이름으로 정해집니다. 이름을 바꾸면 roomAliases/새 이름의 키 = 방 ID 를 남겨
+// 새 이름으로도 같은 방을 찾습니다.
+async function readAlias(key) {
+  try {
+    return (await get(ref(db, "roomAliases/" + key))).val() || null;
+  } catch (_) {
+    return null; // 별칭 규칙을 아직 게시하지 않은 경우
+  }
+}
+// 입력한 이름의 방을 찾음. renamed: 이 이름은 바뀌기 전 이름
+async function findRoom(name) {
+  const key = await roomKeyFromName(name);
+  const snap = await get(ref(db, "rooms/" + key + "/info"));
+  if (snap.exists()) {
+    const current = await roomKeyFromName(String(snap.val().name || name));
+    if (current !== key && (await readAlias(current)) === key) return { code: key, info: null, renamed: true };
+    return { code: key, info: snap.val() };
+  }
+  const target = await readAlias(key);
+  if (target) {
+    const aliased = await get(ref(db, "rooms/" + target + "/info"));
+    if (aliased.exists() && (await roomKeyFromName(String(aliased.val().name))) === key)
+      return { code: target, info: aliased.val() };
+  }
+  return { code: key, info: null };
+}
 function status(t) {
   $("status").textContent = t;
 }
@@ -1642,7 +1669,10 @@ $("createRoom").onclick = async () => {
     stage = "방 생성 차단 설정 확인";
     const blockSnap = await get(ref(db, "config/roomCreationBlocked"));
     if (blockSnap.val() === true && !isAdmin) throw new Error("관리자가 방 생성을 차단했습니다.");
+    const found = await findRoom(name);
     code = await roomKeyFromName(name);
+    if (found.renamed || found.code !== code)
+      throw new Error("같은 이름의 방이 이미 존재하거나 이전에 쓰던 이름입니다. 다른 방 이름을 사용해 주세요.");
     const infoRef = ref(db, "rooms/" + code + "/info");
     const passwordHash = await digest(password);
     const uid = auth.currentUser.uid;
@@ -1703,15 +1733,15 @@ $("joinRoom").onclick = async () => {
   try {
     await authReady();
     joinStage = "방 이름으로 방 ID 계산";
-    const code = await roomKeyFromName(name);
+    const { code, info: found, renamed } = await findRoom(name);
     if (joined && code === room) {
       status("이미 이 방에 입장해 있습니다.");
       return;
     }
     joinStage = "방 정보 읽기 (rooms/방ID/info)";
-    const snap = await get(ref(db, "rooms/" + code + "/info"));
-    if (!snap.exists()) throw new Error("해당 방이 없습니다. 방 이름을 확인하거나 먼저 방을 만들어 주세요.");
-    const info = snap.val() || {};
+    if (renamed) throw new Error("이름이 바뀐 방입니다. 새 이름으로 입장해 주세요.");
+    if (!found) throw new Error("해당 방이 없습니다. 방 이름을 확인하거나 먼저 방을 만들어 주세요.");
+    const info = found;
     if (info.private === true && !isAdmin) throw new Error("비공개 방입니다. 관리자만 입장할 수 있습니다.");
     joinStage = "차단 여부 확인 (rooms/방ID/blocked/UID)";
     const blocked = await get(ref(db, "rooms/" + code + "/blocked/" + auth.currentUser.uid));
@@ -2315,10 +2345,27 @@ async function refreshAdminRooms() {
     });
     if (preferredRoom && [...sel.options].some((o) => o.value === preferredRoom)) sel.value = preferredRoom;
     refreshAdminRoomState();
+    await repairAliases(snap);
     const b = await get(ref(db, "config/roomCreationBlocked"));
     $("toggleRoomBlock").textContent = b.val() === true ? "방 생성 차단 해제" : "방 생성 차단";
   } catch (e) {
     $("adminStatus").textContent = "방 목록 조회 실패: " + e.message;
+  }
+}
+async function repairAliases(rooms) {
+  const list = [];
+  rooms.forEach((ch) => {
+    list.push([ch.key, ch.child("info/name").val()]);
+  });
+  for (const [key, name] of list) {
+    if (!name) continue;
+    const alias = await roomKeyFromName(String(name));
+    if (alias === key || rooms.child(alias + "/info").exists() || (await readAlias(alias))) continue;
+    try {
+      await set(ref(db, "roomAliases/" + alias), key);
+    } catch (_) {
+      return; // 규칙을 아직 게시하지 않음
+    }
   }
 }
 $("refreshRooms").onclick = refreshAdminRooms;
@@ -2434,12 +2481,30 @@ $("renameAdminRoom").onclick = async () => {
     return;
   }
   try {
-    await update(ref(db, "rooms/" + c + "/info"), { name: n });
+    const newKey = await roomKeyFromName(n),
+      oldName = (await get(ref(db, "rooms/" + c + "/info/name"))).val(),
+      oldKey = await roomKeyFromName(String(oldName || "")),
+      changes = { ["rooms/" + c + "/info/name"]: n };
+    if (newKey !== c) {
+      const other = await get(ref(db, "rooms/" + newKey + "/info")),
+        taken = (await get(ref(db, "roomAliases/" + newKey))).val();
+      if (other.exists() || (taken && taken !== c && (await get(ref(db, "rooms/" + taken + "/info"))).exists())) {
+        status("이미 다른 방이 쓰고 있는 이름입니다.");
+        return;
+      }
+      changes["roomAliases/" + newKey] = c;
+    }
+    if (oldKey !== c && oldKey !== newKey && (await readAlias(oldKey)) === c) changes["roomAliases/" + oldKey] = null;
+    await update(ref(db), changes);
     closeAdminRoomRename();
     await refreshAdminRooms();
     status("방 이름을 변경했습니다.");
   } catch (e) {
-    status("변경 실패: " + e.message);
+    status(
+      /permission/i.test(String(e.code || e.message))
+        ? "변경 실패: Firebase 데이터베이스 규칙(roomAliases)을 먼저 게시해 주세요."
+        : "변경 실패: " + e.message,
+    );
   }
 };
 $("cancelAdminRoomRename").onclick = closeAdminRoomRename;
@@ -2493,7 +2558,10 @@ $("deleteAdminRoom").onclick = async () => {
   const c = $("adminRoomSelect").value;
   if (!isAdmin || !c || !(await linkConfirm("이 방의 메시지와 방 정보를 삭제할까요?", "삭제"))) return;
   try {
+    const alias = await roomKeyFromName(String((await get(ref(db, "rooms/" + c + "/info/name"))).val() || ""));
+    const aliased = alias !== c && (await readAlias(alias)) === c;
     await remove(ref(db, "rooms/" + c));
+    if (aliased) await remove(ref(db, "roomAliases/" + alias));
     await refreshAdminRooms();
     $("adminMessages").replaceChildren();
     status("방을 삭제했습니다.");

@@ -1,5 +1,5 @@
 <!doctype html>
-<!-- LINK v1.02 -->
+<!-- LINK v1.03 -->
 <html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>LINK · 실시간 채팅</title>
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIxODAiIGhlaWdodD0iMTgwIiB2aWV3Qm94PSIwIDAgMTgwIDE4MCI+CjxkZWZzPjxsaW5lYXJHcmFkaWVudCBpZD0iZyIgeDE9IjAiIHkxPSIwIiB4Mj0iMSIgeTI9IjEiPjxzdG9wIG9mZnNldD0iMCIgc3RvcC1jb2xvcj0iIzViNWVmNCIvPjxzdG9wIG9mZnNldD0iMSIgc3RvcC1jb2xvcj0iIzhiNWNmNiIvPjwvbGluZWFyR3JhZGllbnQ+PC9kZWZzPgo8cmVjdCB3aWR0aD0iMTgwIiBoZWlnaHQ9IjE4MCIgcng9IjQyIiBmaWxsPSJ1cmwoI2cpIi8+CjxnIHRyYW5zZm9ybT0idHJhbnNsYXRlKDM2LjUgMzYuNSkgc2NhbGUoNC40NTgzKSIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjZmZmIiBzdHJva2Utd2lkdGg9IjIuMSIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIj4KPHBhdGggZD0iTTguOCAxNC44IDcuMSAxNi41YTMuMiAzLjIgMCAwIDEtNC41LTQuNWw0LTRhMy4yIDMuMiAwIDAgMSA0LjUgMCIvPgo8cGF0aCBkPSJtMTUuMiA5LjIgMS43LTEuN2EzLjIgMy4yIDAgMCAxIDQuNSA0LjVsLTQgNGEzLjIgMy4yIDAgMCAxLTQuNSAwIi8+CjxwYXRoIGQ9Im04LjggMTUuMiA2LjQtNi40Ii8+CjwvZz48L3N2Zz4=">
@@ -99,6 +99,6 @@ window.linkFirebaseWatchdog=setTimeout(()=>{const s=document.getElementById("sta
 window.addEventListener("error",e=>{const s=document.getElementById("status");if(s&&s.textContent.includes("Firebase 연결 중"))s.textContent="Firebase 스크립트 오류: "+(e.message||"SDK 파일을 불러오지 못했습니다.")});
 window.addEventListener("unhandledrejection",e=>{const s=document.getElementById("status");if(s&&s.textContent.includes("Firebase 연결 중"))s.textContent="Firebase 연결 오류: "+(e.reason?.message||String(e.reason||"알 수 없는 오류"))});
 </script>
-<script type="module" src="app.js?v=4"></script>
+<script type="module" src="app.js?v=5"></script>
 <script src="ui.js?v=2"></script>
 </body></html>
