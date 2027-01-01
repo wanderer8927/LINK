@@ -2216,12 +2216,50 @@ function resetAdminLoginChallenge() {
   clearTimeout(adminLoginLogoTimer);
   adminLoginLogoTimer = null;
 }
+// "모든 기기 로그아웃": 이 시각보다 먼저 로그인한 관리자 세션은 규칙과 화면 양쪽에서 끊는다.
+async function adminRevokedBefore() {
+  try {
+    return Number((await get(ref(db, "config/adminRevokedBefore"))).val()) || 0;
+  } catch (e) {
+    return 0; // 새 규칙을 게시하기 전에는 읽을 수 없다.
+  }
+}
+async function adminSessionRevoked(revokedBefore) {
+  const u = auth.currentUser;
+  if (!revokedBefore || !u?.email) return false;
+  const { claims } = await u.getIdTokenResult();
+  return Number(claims.auth_time) * 1000 <= revokedBefore;
+}
+async function endRevokedAdminSession() {
+  isAdmin = false;
+  await signOut(auth);
+  location.reload();
+}
+let adminRevocationWatched = false;
+function watchAdminRevocation() {
+  if (adminRevocationWatched) return;
+  adminRevocationWatched = true;
+  onValue(
+    ref(db, "config/adminRevokedBefore"),
+    async (snap) => {
+      if (await adminSessionRevoked(Number(snap.val()) || 0)) await endRevokedAdminSession();
+    },
+    () => {
+      adminRevocationWatched = false;
+    },
+  );
+}
 async function adminCheck() {
   isAdmin = false;
   const u = auth.currentUser;
   if (!u || !u.email) return false;
   const snap = await get(ref(db, "admins/" + u.uid));
   isAdmin = snap.val() === true;
+  if (isAdmin && (await adminSessionRevoked(await adminRevokedBefore()))) {
+    await endRevokedAdminSession();
+    return false;
+  }
+  if (isAdmin) watchAdminRevocation();
   document.body.classList.toggle("admin-mode", isAdmin);
   $("adminPanel").classList.toggle("hidden", !isAdmin);
   $("adminLogout").classList.toggle("hidden", !isAdmin);
@@ -2308,6 +2346,17 @@ $("cancelAdminMode").onclick = async () => {
   } catch (e) {
     $("adminStatus").textContent = "관리자 모드 취소 실패: " + e.message;
   }
+};
+$("logoutAllDevices").onclick = async () => {
+  if (!isAdmin) return;
+  if (!confirm("이 기기를 포함한 모든 기기에서 관리자 로그아웃할까요?")) return;
+  try {
+    await set(ref(db, "config/adminRevokedBefore"), serverTimestamp());
+  } catch (e) {
+    status("모든 기기 로그아웃 실패: Firebase에 새 규칙을 게시했는지 확인하세요. " + e.message);
+    return;
+  }
+  await endRevokedAdminSession();
 };
 $("adminLogout").onclick = async () => {
   try {
