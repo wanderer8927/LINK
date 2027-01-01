@@ -99,6 +99,6 @@ window.linkFirebaseWatchdog=setTimeout(()=>{const s=document.getElementById("sta
 window.addEventListener("error",e=>{const s=document.getElementById("status");if(s&&s.textContent.includes("Firebase 연결 중"))s.textContent="Firebase 스크립트 오류: "+(e.message||"SDK 파일을 불러오지 못했습니다.")});
 window.addEventListener("unhandledrejection",e=>{const s=document.getElementById("status");if(s&&s.textContent.includes("Firebase 연결 중"))s.textContent="Firebase 연결 오류: "+(e.reason?.message||String(e.reason||"알 수 없는 오류"))});
 </script>
-<script type="module" src="app.js?v=5"></script>
+<script type="module" src="app.js?v=6"></script>
 <script src="ui.js?v=2"></script>
 </body></html>
