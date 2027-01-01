@@ -3536,8 +3536,8 @@ async function showMessageNotification(d) {
       body,
       tag: "link-" + room,
       renotify: true,
-      icon: "icon-192.png",
-      badge: "icon-192.png",
+      icon: "icon-192.png?v=1.06",
+      badge: "icon-192.png?v=1.06",
       data: { url: location.href },
     };
     let done = false;
