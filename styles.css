@@ -2497,6 +2497,7 @@ body.admin-mode #adminPasswordPanel input {
 /* 서비스 설정의 세 버튼은 크기·글꼴·글자색을 같은 규칙으로 공유 */
 body.admin-mode .admin-section .admin-tools > #toggleRoomBlock,
 body.admin-mode .admin-section .admin-tools > #changeAdminPassword,
+body.admin-mode .admin-section .admin-tools > #logoutAllDevices,
 body.admin-mode .admin-section .admin-tools > #adminLogout {
   position: static !important;
   top: auto !important;
@@ -2531,6 +2532,7 @@ body.admin-mode .admin-section .admin-tools > #adminLogout {
 @media (max-width:600px) {
   body.admin-mode .admin-section .admin-tools > #toggleRoomBlock,
   body.admin-mode .admin-section .admin-tools > #changeAdminPassword,
+  body.admin-mode .admin-section .admin-tools > #logoutAllDevices,
   body.admin-mode .admin-section .admin-tools > #adminLogout {
     flex: 1 1 100% !important;
     width: 100% !important;
